@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Patient 4 buttons</title>
+  <style>
+    /* ===== Mobile-first sizing vars ===== */
+    :root{
+      --space: clamp(12px, 3.5vw, 24px);
+      --radius: clamp(12px, 3.5vw, 20px);
+      --fs-title: clamp(18px, 2.6vw, 22px);
+      --fs-small: clamp(11px, 2.5vw, 13px);
+      --fs-body: clamp(16px, 4.2vw, 24px);
+      --fs-event: clamp(28px, 10vw, 80px);
+      --letter-wide: clamp(1px, .6vw, 3px);
+
+      --text:#f3f4f6;
+      --muted:#9ca3af;
+    }
+
+    *{ box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height:100%; }
+
+    /* ===== Static colorful background (no animation) ===== */
+    body{
+      margin:0;
+      -webkit-text-size-adjust:100%;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+      background: linear-gradient(135deg,#0ea5e9 0%, #8b5cf6 25%, #f43f5e 50%, #f59e0b 75%, #10b981 100%);
+      color: var(--text);
+      /* safe-area padding for mobile app webviews */
+      padding: max(var(--space), env(safe-area-inset-top))
+               max(var(--space), env(safe-area-inset-right))
+               max(var(--space), env(safe-area-inset-bottom))
+               max(var(--space), env(safe-area-inset-left));
+      display:flex; align-items:center; justify-content:center;
+    }
+
+    .wrap{
+      width: min(960px, 100%);
+      background: rgba(17,24,39,.9); /* translucent dark card */
+      border-radius: var(--radius);
+      padding: var(--space);
+      box-shadow: 0 10px 40px rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter: blur(8px);
+    }
+
+    header{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom: clamp(12px, 2.5vw, 20px);
+    }
+    h1{
+      font-size: var(--fs-title); margin:0; letter-spacing:.5px;
+      color:#ffffff; /* crisp */
+      text-shadow: 0 1px 3px rgba(0,0,0,.35);
+    }
+
+    .status{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px clamp(8px, 2.5vw, 12px);
+      background:#111827; border:1px solid rgba(255,255,255,.15); border-radius:999px;
+      font-size: var(--fs-small); color: var(--muted);
+    }
+    .dot{ width:10px; height:10px; border-radius:50%; background:#f87171; }
+    .dot.ok{ background:#34d399; }
+
+    .card{
+      margin-top: clamp(8px, 2vw, 14px);
+      border-radius: clamp(14px, 3vw, 18px);
+      border:1px solid rgba(255,255,255,.08);
+      background: #0f172a;
+      overflow:hidden;
+    }
+
+    /* ===== MAIN DISPLAY (banner): raw event, crisp text ===== */
+    .event{
+      display:flex; align-items:center; justify-content:center;
+      min-height: clamp(150px, 36vh, 340px);
+      font-size: var(--fs-event);
+      font-weight: 900;
+      letter-spacing: var(--letter-wide);
+      text-transform: uppercase;
+      text-align:center;
+      color:#ffffff; /* solid white for sharpness */
+      text-shadow: 0 2px 10px rgba(0,0,0,.35);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      background: #111827; /* base; themed below */
+      transition: background .25s ease, color .25s ease;
+      padding: clamp(8px, 2vw, 16px);
+      word-break: break-word;
+    }
+
+    /* ===== Content row -> responsive grid ===== */
+    .row{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: var(--space);
+      padding: var(--space);
+      border-top:1px solid rgba(255,255,255,.1);
+      background: #111827;
+    }
+    @media (min-width: 600px){
+      .row{ grid-template-columns: 1fr 1fr; }
+    }
+
+    .tile{
+      min-width: 0;
+      border-radius: clamp(10px, 2.5vw, 14px);
+      padding: clamp(12px, 2.8vw, 16px);
+      color:#fff;
+      background: linear-gradient(135deg,#2563eb,#9333ea);
+      box-shadow: 0 6px 18px rgba(0,0,0,.4);
+      transition: transform .2s ease, filter .2s ease;
+    }
+    .tile:nth-child(2){ background: linear-gradient(135deg,#14b8a6,#84cc16); }
+    .tile:hover{ transform:scale(1.03); filter:brightness(1.05); }
+
+    .tile h3{
+      margin:0 0 clamp(4px, 1vw, 8px);
+      font-size: clamp(12px, 2.7vw, 14px);
+      color: var(--muted);
+      font-weight:700; letter-spacing:.2em; text-transform:uppercase;
+    }
+    .tile p{ margin:0; font-size: var(--fs-body); line-height:1.3; }
+
+    footer{
+      margin-top: clamp(10px, 2.4vw, 16px);
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      flex-wrap: wrap;
+    }
+    .small{ font-size: var(--fs-small); color: var(--muted); }
+
+    /* ===== Event-specific backgrounds behind crisp text ===== */
+    .CALL{ background: linear-gradient(160deg,#1f2937,#7f1d1d); }
+    .WATER{ background: linear-gradient(160deg,#0b3a71,#1e40af); }
+    .PAIN{ background: linear-gradient(160deg,#3b0a0a,#7f1d1d); }
+    .BATHROOM{ background: linear-gradient(160deg,#064e3b,#065f46); }
+
+    /* Hide debug info (kept in DOM) */
+    footer .small, #region{ display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Patient Helper</h1>
+      <div class="status" id="conn">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">Connecting...</span>
+      </div>
+    </header>
+
+    <div class="card">
+      <!-- Top banner: ONLY the raw event -->
+      <div class="event" id="eventBox">WAITING</div>
+      <div class="row">
+        <div class="tile">
+          <h3>Current event</h3>
+          <!-- Bottom tile: descriptive text for the helper -->
+          <p id="eventText">Waiting…</p>
+        </div>
+        <div class="tile">
+          <h3>Last updated</h3>
+          <p id="timeText">—</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="small">
+        Listening to RTDB paths <code>/event</code> and <code>/last_ts</code>
+      </div>
+      <div class="small" id="region"></div>
+    </footer>
+  </div>
+
+  <!-- Firebase v10 modules via CDN -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-auth.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-database.js";
+
+    // === Project config (unchanged) ===
+    const firebaseConfig = {
+      apiKey: "AIzaSyCu6677FlkQ90BoU9-dva5OQSAPHi3U2CI",
+      authDomain: "push-fc081.firebaseapp.com",
+      databaseURL: "https://push-fc081-default-rtdb.firebaseio.com",
+      projectId: "push-fc081",
+      storageBucket: "push-fc081.appspot.com",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:xxxxxxxxxxxxxxxxxxxxxx"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    const connDot = document.getElementById("connDot");
+    const connText = document.getElementById("connText");
+    const eventBox = document.getElementById("eventBox");
+    const eventText = document.getElementById("eventText");
+    const timeText = document.getElementById("timeText");
+    const regionEl = document.getElementById("region");
+
+    function setConn(ok, text){
+      if(ok){ connDot.classList.add("ok"); } else { connDot.classList.remove("ok"); }
+      connText.textContent = text;
+    }
+
+    // Banner = RAW event; Bottom tile = friendly description
+    function setEventUI(val){
+      const raw = (val || "WAITING").toString().toUpperCase();
+
+      // Top banner: raw event name
+      eventBox.textContent = raw;
+      eventBox.className = "event";
+      if (["CALL","WATER","PAIN","BATHROOM"].includes(raw)) {
+        eventBox.classList.add(raw); // apply color theme
+      }
+
+      // Bottom tile: helper-friendly description
+      const DESCRIPTIONS = {
+        CALL:     "📞 Patient is calling for immediate assistance.",
+        WATER:    "💧 Patient is requesting water.",
+        PAIN:     "🆘 Patient reports pain and needs help.",
+        BATHROOM: "🚻 Patient needs assistance to the bathroom.",
+        WAITING:  "Waiting…"
+      };
+      eventText.textContent = DESCRIPTIONS[raw] || "Waiting…";
+    }
+
+    function setTimeFromMillis(ms){
+      if(!ms || isNaN(ms)){ timeText.textContent = "—"; return; }
+      const d = new Date(ms);
+      timeText.textContent = d.toLocaleString();
+    }
+
+    setConn(false, "Signing in...");
+    signInAnonymously(auth).catch(err => {
+      console.error("Anonymous sign-in failed:", err);
+      setConn(false, "Auth failed");
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if(user){
+        setConn(true, "Connected");
+        onValue(ref(db, "/event"), (snap) => {
+          setEventUI(snap.val());
+        }, (err) => {
+          console.error("event listener error:", err);
+          setConn(false, "Listen error (/event)");
+        });
+        onValue(ref(db, "/last_ts"), (snap) => {
+          setTimeFromMillis(snap.val());
+        });
+        try{
+          const u = new URL(firebaseConfig.databaseURL);
+          regionEl.textContent = u.host; // stays hidden
+        }catch(_){}
+      }else{
+        setConn(false, "Signed out");
+      }
+    });
+  </script>
+</body>
+</html>
